@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutement SAMS</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0f0c;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 95%;
+  max-width: 900px;
+  background: #111827;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(34,197,94,0.4);
+  text-align: center;
+}
+
+h1 { color: #22c55e; }
+
+input, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1f2937;
+  color: white;
+  box-sizing: border-box;
+}
+
+textarea { min-height: 100px; }
+
+.table-dispo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.table-dispo th, .table-dispo td {
+  border: 1px solid #22c55e;
+  padding: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #22c55e;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#status {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🚑 Recrutement SAMS</h1>
+  <p>San Andreas Medical Services</p>
+
+  <form id="recrutementForm">
+
+    <input type="text" id="presentation" placeholder="Présentation RP : Nom / Prénom / Âge" required>
+    <input type="number" id="ageirl" placeholder="Votre âge IRL" required>
+    <input type="text" id="pseudo" placeholder="Pseudo Discord" required>
+    <input type="text" id="discordid" placeholder="ID Discord (chiffres uniquement)" pattern="[0-9]+" required>
+    <input type="text" id="uniqueid" placeholder="ID Unique IG" required>
+
+    <textarea id="sams" placeholder="Que savez-vous du SAMS ?" required></textarea>
+    <textarea id="motivation" placeholder="Qu'est-ce qui vous motive le plus ?" required></textarea>
+    <textarea id="pourquoi" placeholder="Pourquoi vous et pas un autre ?" required></textarea>
+    <textarea id="qualites" placeholder="Qualités / Défauts" required></textarea>
+
+    <h3>📅 Disponibilités</h3>
+    <table class="table-dispo">
+      <tr>
+        <th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th><th>Dimanche</th>
+      </tr>
+      <tr>
+        <td><input type="text" id="lundi"></td>
+        <td><input type="text" id="mardi"></td>
+        <td><input type="text" id="mercredi"></td>
+        <td><input type="text" id="jeudi"></td>
+        <td><input type="text" id="vendredi"></td>
+        <td><input type="text" id="samedi"></td>
+        <td><input type="text" id="dimanche"></td>
+      </tr>
+    </table>
+
+    <textarea id="futur" placeholder="Dans 2 semaines, où vous voyez-vous ?" required></textarea>
+    <textarea id="hierarchie" placeholder="Hiérarchie SAMS (du plus haut au plus bas)" required></textarea>
+    <textarea id="illegal" placeholder="Faites-vous partie d'une organisation illégale ?" required></textarea>
+
+    <button type="submit">Envoyer candidature</button>
+  </form>
+
+  <div id="status"></div>
+</div>
+
+<script>
+document.getElementById("recrutementForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const webhookURL = "https://discord.com/api/webhooks/1498571190367686728/-AeBMaY_jjUhCdLanFaZpdmqDwgp9FZWrX1pzW18kXOq5248XYS7tGXnGe9f7R7xZPur";
+                      
+  const data = {
+    content:
+`<@&${roleID}>
+🚑 NOUVELLE CANDIDATURE SAMS
+
+👤 Présentation: ${document.getElementById("presentation").value}
+🎂 Âge IRL: ${document.getElementById("ageirl").value}
+💬 Discord: ${document.getElementById("pseudo").value}
+🆔 ID Discord: ${document.getElementById("discordid").value}
+🔢 ID IG: ${document.getElementById("uniqueid").value}
+
+🏥 SAMS:
+${document.getElementById("sams").value}
+
+🔥 Motivation:
+${document.getElementById("motivation").value}
+
+❓ Pourquoi vous:
+${document.getElementById("pourquoi").value}
+
+⚖️ Qualités/Défauts:
+${document.getElementById("qualites").value}
+
+📅 Disponibilités:
+Lun: ${document.getElementById("lundi").value}
+Mar: ${document.getElementById("mardi").value}
+Mer: ${document.getElementById("mercredi").value}
+Jeu: ${document.getElementById("jeudi").value}
+Ven: ${document.getElementById("vendredi").value}
+Sam: ${document.getElementById("samedi").value}
+Dim: ${document.getElementById("dimanche").value}
+
+📈 Dans 2 semaines:
+${document.getElementById("futur").value}
+
+📊 Hiérarchie:
+${document.getElementById("hierarchie").value}
+
+🚨 Organisation illégale:
+${document.getElementById("illegal").value}`
+  };
+
+  try {
+    const response = await fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (response.ok) {
+      document.getElementById("status").innerHTML = "✅ Envoyé avec succès";
+      document.getElementById("status").style.color = "lime";
+      document.getElementById("recrutementForm").reset();
+    } else {
+      document.getElementById("status").innerHTML = "❌ Erreur webhook";
+      document.getElementById("status").style.color = "red";
+    }
+  } catch (err) {
+    document.getElementById("status").innerHTML = "❌ Erreur connexion";
+    document.getElementById("status").style.color = "red";
+    console.log(err);
+  }
+});
+</script>
+
+</body>
+</html>
